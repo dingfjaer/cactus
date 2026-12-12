@@ -1,0 +1,5 @@
+{
+ "name":"hage-figpals","main":"index.mjs","compatibility_date":"2026-10-01","workers_dev":true,
+ "d1_databases":[{"binding":"DB","database_name":"hage-figpals","database_id":"42e29d00-6c51-46bf-b9b1-21c6bc9a7911"}],
+ "ratelimits":[{"name":"LIMIT","namespace_id":"1031","simple":{"limit":30,"period":60}}]
+}

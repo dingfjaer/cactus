@@ -21,13 +21,13 @@ class FigPalPicker extends HTMLElement {
 		const panel = this.querySelector<HTMLElement>(".figpal-panel")!;
 		const choices = [...this.querySelectorAll<HTMLButtonElement>("[data-figpal]")];
 		const finePointer = matchMedia("(any-hover: hover) and (any-pointer: fine)");
-		let selected = "mushroom";
+		let selected = "dog";
 		try {
 			selected = localStorage.getItem(STORAGE_KEY) || selected;
 		} catch {
 			/* Storage can be disabled. */
 		}
-		if (!choices.some((choice) => choice.dataset.figpal === selected)) selected = "mushroom";
+		if (!choices.some((choice) => choice.dataset.figpal === selected)) selected = "dog";
 		let src = "";
 		let cursorReady = false;
 		let frame = 0;
@@ -201,6 +201,7 @@ class FigPalPicker extends HTMLElement {
 		document.addEventListener(
 			"click",
 			(event) => {
+				if (document.querySelector("[data-sticker-wall]")) return;
 				const start = down;
 				down = undefined;
 				if (

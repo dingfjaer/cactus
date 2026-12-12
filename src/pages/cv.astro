@@ -1,33 +1,47 @@
 ---
 import PageLayout from "@/layouts/Base.astro";
-const baseUrl = import.meta.env.BASE_URL || "";
+const baseUrl = import.meta.env.BASE_URL;
 ---
 
-<PageLayout meta={{ title: "cv" }}>
-	<section class="mb-6 text-xl">
-		<a
-			href={`${baseUrl}cv-dingchen-trumf-2026.pdf`}
-			class="text-accent sm:hover:underline"
-			target="_blank"
-			rel="noopener noreferrer">CV-en oppdatert for Trumf 2026</a
-		>
-	</section>
-
-	<section class="mb-6 text-xl">
-		<a
-			href={`${baseUrl}cv-dingchen-fremtind-2026.pdf`}
-			class="text-accent sm:hover:underline"
-			target="_blank"
-			rel="noopener noreferrer">CV-en oppdatert for Fremtind 2026</a
-		>
-	</section>
-
-	<section class="mb-6 text-xl">
-		<a
-			href={`${baseUrl}cv-2024.pdf`}
-			class="text-accent sm:hover:underline"
-			target="_blank"
-			rel="noopener noreferrer">CV-en oppdatert 2024</a
-		>
-	</section>
+<PageLayout meta={{ title: "CV – Ding Chen", description: "Litt om meg og veien fra UX-designer i Bouvet til senior designer i Fremtind." }}>
+	<article class="mx-auto max-w-2xl">
+		<h1 class="text-4xl font-semibold tracking-tight">Hei, jeg er Ding Chen.</h1>
+		<p class="mt-6 text-xl leading-relaxed">
+			Jeg er designer og liker å finne ut hvor folk står fast. Noen ganger er det en knapp
+			som er vanskelig å finne. Andre ganger er det ordene på den som får oss til å nøle.
+		</p>
+		<p class="mt-4 leading-relaxed">
+			På fritiden lager jeg små apper til eget bruk. En av dem begynte med et spørsmål
+			på luftetur med Tintin. Hvor langt har vi egentlig gått sammen?
+			<a class="text-accent hover:underline" href={`${baseUrl}portfolio/pa-tur/`}>Se hvordan På tur ble til ↗</a>
+		</p>
+		<h2 class="mb-6 mt-12 text-xl font-semibold">Arbeidserfaring</h2>
+		<ol class="ml-2 border-l border-accent/40">
+			<li class="relative pb-9 pl-7">
+				<p class="text-sm">Fra <time datetime="2027-01">januar 2027</time></p>
+				<h3 class="mt-1 text-xl font-medium">Senior designer i Fremtind</h3>
+			</li>
+			<li class="relative pl-7">
+				<p class="text-sm"><time datetime="2020-08">August 2020</time> – <time datetime="2026-12">desember 2026</time></p>
+				<h3 class="mt-1 text-xl font-medium">UX-designer i Bouvet</h3>
+			</li>
+		</ol>
+		<div class="mt-12 border-t border-current/20 pt-6">
+			<p>Vil du ha hele CV-en? Send meg gjerne en melding <a class="text-accent hover:underline" href="https://no.linkedin.com/in/dingchen-design">på LinkedIn</a>.</p>
+			<a class="mt-4 inline-block text-accent hover:underline" href={`${baseUrl}portfolio/`}>Se portfolioen min →</a>
+		</div>
+	</article>
 </PageLayout>
+
+<style>
+	li::before {
+		content: "";
+		position: absolute;
+		top: 0.35rem;
+		left: -0.35rem;
+		width: 0.65rem;
+		height: 0.65rem;
+		border-radius: 50%;
+		background: hsl(var(--theme-accent));
+	}
+</style>

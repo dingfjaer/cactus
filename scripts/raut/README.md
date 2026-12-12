@@ -1,6 +1,6 @@
 # Raut-innlegg til Fjærdinghage
 
-34 selvstendige notater på norsk. De første 28 ble kontrollert 23. september 2026; seks fra Raut #197 ble lagt til og kildekontrollert 2. oktober 2026. Utvalget vektlegger UX, universell utforming, innholdsdesign, frontend, samarbeid og produktutvikling.
+43 selvstendige notater på norsk. De første 28 ble kontrollert 23. september 2026; seks fra Raut #197 ble lagt til og kildekontrollert 2. oktober 2026. Utvalget vektlegger UX, universell utforming, innholdsdesign, frontend, samarbeid og produktutvikling.
 
 ## Publisering
 
@@ -58,6 +58,15 @@ Designsystemets V1-artikkel har flyttet fra `/bloggen/2025/V1` til `/no/blog/V1`
 | 2026-09-29 | [Tilgjengelighet avgjør om hele tjenesten virker](../../src/content/post/raut-uu-i-digitale-helsetjenester.md) | [Raut #197](https://raut.no/197) |
 | 2026-09-29 | [Kontroll over KI krever mer enn en godkjenningsknapp](../../src/content/post/raut-ki-kontroll-mer-enn-godkjenning.md) | [Raut #197](https://raut.no/197) |
 | 2026-09-29 | [Verdiene våre vises i valgene vi belønner](../../src/content/post/raut-verdier-vises-i-valgene.md) | [Raut #197](https://raut.no/197) |
+| 2026-10-06 | [Hva om leselista aldri skal bli tom?](../../src/content/post/raut-leselista-kan-renne-forbi.md) | [Raut #198](https://raut.no/198) |
+| 2026-10-13 | [Hvordan vet en kodeagent hvilken blåfarge den skal velge?](../../src/content/post/raut-designsystem-for-kodeagenter.md) | [Raut #199](https://raut.no/199) |
+| 2026-10-20 | [Hvor skal neste generasjon lære god smak?](../../src/content/post/raut-smak-krever-oevelse.md) | [Raut #200](https://raut.no/200) |
+| 2026-10-27 | [Hva skjer med appen når skjermen brettes ut?](../../src/content/post/raut-naar-skjermen-brettes.md) | [Raut #201](https://raut.no/201) |
+| 2026-11-03 | [Trenger ideen mer arbeid eller bare mer tid?](../../src/content/post/raut-design-som-hage.md) | [Raut #202](https://raut.no/202) |
+| 2026-11-10 | [Hva gjør en liten y til en NRK-bokstav?](../../src/content/post/raut-nrk-sans.md) | [Raut #203](https://raut.no/203) |
+| 2026-11-17 | [Vet kodeagenten hva nettleseren allerede kan?](../../src/content/post/raut-nettleseren-kan-allerede.md) | [Raut #204](https://raut.no/204) |
+| 2026-11-24 | [Hva skjer når jeg trykker på overskriften?](../../src/content/post/raut-treffflate-for-utvidelse.md) | [Raut #205](https://raut.no/205) |
+| 2026-12-08 | [Hvor slutter skalering og hvor begynner rotasjon?](../../src/content/post/raut-usynlige-hjoerner.md) | [Raut #206](https://raut.no/206) |
 
 ## Flytting og justeringer
 
@@ -83,3 +92,7 @@ lenker til forfatterens åpne parallellpublisering på LinkedIn. Helseinnlegget 
 Uu-tilsynets direkte lenkede oppsummering, ikke en oppsummering av en ulest rapport.
 KI-prognoser og debattinnlegg er tydelig omtalt som forfatterperspektiver. Videoer,
 produktnyheter og øvrige inspirasjonslenker ble ikke valgt til denne faglige runden.
+
+## Raut #198–206 · 12. desember 2026
+
+Ni nye notater, ett fra hver utgave. #198 hadde tittelen som adresse for Hardik Pandyas tekst. Den fungerende lenken i #199 brukes én gang. For «The taste paradox» ga Medium 403. Forfatterens åpne Substack-utgave er brukt. Duo Gallery er en visuell referanse. Øvrige lenker ble valgt bort redaksjonelt, inkludert videoer uten undersøkt innhold.

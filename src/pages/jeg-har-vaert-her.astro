@@ -1,0 +1,177 @@
+---
+import PageLayout from "@/layouts/Base.astro";
+---
+
+<PageLayout meta={{ title: "Jeg har vært her" }}>
+	<h1 class="text-4xl font-semibold tracking-tight">Jeg har vært her</h1>
+	<p class="mt-5 leading-relaxed">
+		Sett et lite spor i hagen! Trykk på veggen så mange ganger du vil. Du kan bytte figur med
+		pekerikonet øverst på siden.
+	</p>
+	<p class="mt-3 text-sm">
+		Alle som besøker hagen kan se merkene. Du legger bare igjen en figur, uten navn.
+	</p>
+	<div
+		class="wall"
+		data-sticker-wall
+		tabindex="0"
+		role="group"
+		aria-label="Klistremerkevegg. Trykk Enter eller mellomrom for å plassere et merke."
+	>
+		<span>Sett et merke her</span>
+	</div>
+	<p role="status" class="text-sm" data-wall-status></p>
+	<p class="mt-6">
+		Vil du si noe til meg? Send en e-post til <a
+			class="text-accent underline underline-offset-4"
+			href="mailto:hage@dingchen.no">hage@dingchen.no</a
+		>. Da ser jeg e-postadressen din.
+	</p>
+</PageLayout>
+<style>
+	.wall {
+		position: relative;
+		margin: 1.6rem 0 0.6rem;
+		min-height: clamp(340px, 50svh, 570px);
+		border: 1px solid hsl(var(--theme-text) / 0.2);
+		border-radius: 1.2rem;
+		background: radial-gradient(hsl(var(--theme-text) / 0.17) 1px, transparent 1.3px) center/20px
+			20px;
+		display: grid;
+		place-items: center;
+		user-select: none;
+		touch-action: manipulation;
+	}
+	.wall:focus-visible {
+		outline: 2px solid hsl(var(--theme-accent));
+		outline-offset: 4px;
+	}
+	.wall span {
+		font-size: 0.85rem;
+		background: hsl(var(--theme-bg));
+		padding: 0.5rem 1rem;
+		border-radius: 2rem;
+		pointer-events: none;
+	}
+	.wall:has(img) span {
+		display: none;
+	}
+	.wall :global(img) {
+		position: absolute;
+		width: 64px;
+		height: 73px;
+		translate: -50% -50%;
+		pointer-events: none;
+		filter: drop-shadow(0 2px 1px #0003);
+	}
+	@media (prefers-reduced-motion: no-preference) {
+		.wall :global(.fresh) {
+			animation: stamp 0.4s ease-out;
+		}
+	}
+	@keyframes stamp {
+		from {
+			scale: 0.65;
+			opacity: 0;
+		}
+		60% {
+			scale: 1.12;
+		}
+		to {
+			scale: 1;
+		}
+	}
+</style>
+<script>
+	const wall = document.querySelector<HTMLElement>("[data-sticker-wall]")!;
+	const status = document.querySelector<HTMLElement>("[data-wall-status]")!;
+	const api = "https://hage-figpals.lingering-dew-791f.workers.dev/stickers";
+	type Mark = { id: string; x: number; y: number; angle: number };
+	const seen = new Set<number>();
+	const choices = [...document.querySelectorAll<HTMLButtonElement>("figpal-picker [data-figpal]")];
+	function draw(mark: Mark, fresh = false) {
+		const choice = choices.find((c) => c.dataset.figpal === mark.id);
+		if (!choice?.dataset.src) return;
+		const img = new Image();
+		img.alt = choice.textContent?.trim() || "FigPal";
+		img.src = choice.dataset.src;
+		img.style.left = `clamp(35px, ${mark.x * 100}%, 100% - 35px)`;
+		img.style.top = `clamp(40px, ${mark.y * 100}%, 100% - 40px)`;
+		img.style.rotate = mark.angle + "deg";
+		if (fresh) img.className = "fresh";
+		wall.append(img);
+		return img;
+	}
+	let after = 0,
+		loading = false,
+		ready = false;
+	const offline = "Kunne ikke hente veggen. Prøver igjen om litt.";
+	async function refresh() {
+		if (loading || document.hidden) return;
+		loading = true;
+		try {
+			while (true) {
+				const res = await fetch(api + "?after=" + after, { signal: AbortSignal.timeout(10000) });
+				if (!res.ok) throw Error();
+				const rows: (Mark & { seq: number })[] = await res.json();
+				for (const row of rows) {
+					if (!seen.delete(row.seq)) draw(row, ready);
+					after = row.seq;
+				}
+				if (rows.length < 500) break;
+			}
+			ready = true;
+			if (status.textContent === offline) status.textContent = "";
+		} catch {
+			status.textContent = offline;
+		} finally {
+			loading = false;
+		}
+	}
+	refresh();
+	setInterval(refresh, 30000);
+	document.addEventListener("visibilitychange", refresh);
+	async function place(x: number, y: number) {
+		if (!ready) {
+			status.textContent = offline;
+			refresh();
+			return;
+		}
+		const selected = choices.find((c) => c.getAttribute("aria-pressed") === "true");
+		if (!selected?.dataset.src) {
+			status.textContent = "Velg en FigPal med pekerikonet øverst først.";
+			return;
+		}
+		const mark = { id: selected.dataset.figpal!, x, y, angle: Math.round(Math.random() * 16 - 8) };
+		const img = draw(mark, true);
+		status.textContent = "";
+		try {
+			const res = await fetch(api, {
+				method: "POST",
+				headers: { "Content-Type": "application/json" },
+				body: JSON.stringify(mark),
+				signal: AbortSignal.timeout(10000),
+			});
+			if (!res.ok) throw Error(String(res.status));
+			const { seq } = await res.json();
+			if (seq <= after) img?.remove();
+			else seen.add(seq);
+		} catch (error) {
+			img?.remove();
+			status.textContent =
+				error instanceof Error && error.message === "429"
+					? "Ta en liten pause før du setter flere merker."
+					: "Kunne ikke bekrefte merket. Sjekk veggen igjen om litt.";
+		}
+	}
+	wall.addEventListener("click", (e) => {
+		const rect = wall.getBoundingClientRect();
+		place((e.clientX - rect.left) / rect.width, (e.clientY - rect.top) / rect.height);
+	});
+	wall.addEventListener("keydown", (e) => {
+		if (e.key === "Enter" || e.key === " ") {
+			e.preventDefault();
+			place(Math.random(), Math.random());
+		}
+	});
+</script>

@@ -30,7 +30,16 @@
     194,
     195,
     196,
-    197
+    197,
+    198,
+    199,
+    200,
+    201,
+    202,
+    203,
+    204,
+    205,
+    206
   ],
   "posts": [
     {
@@ -582,7 +591,161 @@
       "newsletter": "https://raut.no/197",
       "checkedOn": "2026-10-02",
       "words": 141
+    },
+    {
+      "file": "src/content/post/raut-leselista-kan-renne-forbi.md",
+      "title": "Hva om leselista aldri skal bli tom?",
+      "source": "https://www.oliverburkeman.com/river",
+      "sourceTitle": "Treat your to-read pile like a river, not a bucket",
+      "rautLink": "https://raut.no/t/XDqhqRWL?src=web",
+      "verification": "Lest på originalnettstedet. Burkeman viser til Nicholas Carrs poeng om at filtreringen kan ha lykkes så godt at vi drukner i relevante treff.",
+      "publishDate": "2026-10-06",
+      "tags": [
+        "Rauting",
+        "digital-hage",
+        "kreativitet"
+      ],
+      "newsletter": "https://raut.no/198",
+      "checkedOn": "2026-12-12",
+      "words": 101
+    },
+    {
+      "file": "src/content/post/raut-designsystem-for-kodeagenter.md",
+      "title": "Hvordan vet en kodeagent hvilken blåfarge den skal velge?",
+      "source": "https://hvpandya.com/llm-design-systems",
+      "sourceTitle": "Expose your design system to LLMs",
+      "rautLink": "https://raut.no/t/Korxsy_y?src=web",
+      "verification": "Lest på originalnettstedet. Komponentkoden viser hvilke valg som finnes. Pandya skriver også ned når de ulike variantene passer.",
+      "publishDate": "2026-10-13",
+      "tags": [
+        "Rauting",
+        "designsystemer",
+        "kunstig-intelligens"
+      ],
+      "newsletter": "https://raut.no/199",
+      "checkedOn": "2026-12-12",
+      "words": 105
+    },
+    {
+      "file": "src/content/post/raut-smak-krever-oevelse.md",
+      "title": "Hvor skal neste generasjon lære god smak?",
+      "source": "https://eggwoman.substack.com/p/the-taste-paradox-why-the-skill-everyone",
+      "sourceTitle": "The taste paradox: why the skill everyone says matters is the one we’ve stopped building",
+      "rautLink": "https://raut.no/t/UeeTNEyQ?src=web",
+      "verification": "Medium ga HTTP 403. Lest i Nicole Michaelis’ åpne parallellpublisering på Substack.",
+      "publishDate": "2026-10-20",
+      "tags": [
+        "Rauting",
+        "kreativitet",
+        "kunstig-intelligens"
+      ],
+      "newsletter": "https://raut.no/200",
+      "checkedOn": "2026-12-12",
+      "words": 121,
+      "originalSource": "https://uxdesign.cc/the-taste-paradox-why-the-skill-everyone-says-matters-is-the-one-weve-stopped-building-32d1523f1f95"
+    },
+    {
+      "file": "src/content/post/raut-naar-skjermen-brettes.md",
+      "title": "Hva skjer med appen når skjermen brettes ut?",
+      "source": "https://duogallery.io/",
+      "sourceTitle": "iPhone Duo app screens, closed and open – Duo Gallery",
+      "rautLink": "https://raut.no/t/olyFmgjf?src=web",
+      "verification": "Gjennomgått galleriets skjermoversikt, visningsvalg og FAQ.",
+      "publishDate": "2026-10-27",
+      "tags": [
+        "Rauting",
+        "interaksjonsdesign",
+        "ux"
+      ],
+      "newsletter": "https://raut.no/201",
+      "checkedOn": "2026-12-12",
+      "words": 117
+    },
+    {
+      "file": "src/content/post/raut-design-som-hage.md",
+      "title": "Trenger ideen mer arbeid eller bare mer tid?",
+      "source": "https://justinjay.wang/design-as-a-garden/",
+      "sourceTitle": "Design as a garden",
+      "rautLink": "https://raut.no/t/zUlr16Tq?src=web",
+      "verification": "Lest på originalnettstedet. Wang foreslår å gi skjøre ideer litt vern før de må tåle en vurdering. Et tidlig krav om nytte kan lukke flere muligheter.",
+      "publishDate": "2026-11-03",
+      "tags": [
+        "Rauting",
+        "kreativitet",
+        "digital-hage"
+      ],
+      "newsletter": "https://raut.no/202",
+      "checkedOn": "2026-12-12",
+      "words": 125
+    },
+    {
+      "file": "src/content/post/raut-nrk-sans.md",
+      "title": "Hva gjør en liten y til en NRK-bokstav?",
+      "source": "https://nrkbeta.no/2026/10/28/hvorfor-har-nrk-fatt-spesial-designet-sine-egne-bokstaver/",
+      "sourceTitle": "Hvorfor har NRK spesialdesignet sine egne bokstaver?",
+      "rautLink": "https://raut.no/t/aRYA2iA3?src=web",
+      "verification": "Lest på originalnettstedet. Endrede lisensvilkår var en del av bakgrunnen for at NRK fikk tegnet sin egen skriftfamilie. Skriften skulle også fungere sammen med logoen.",
+      "publishDate": "2026-11-10",
+      "tags": [
+        "Rauting",
+        "visuell-design",
+        "uu"
+      ],
+      "newsletter": "https://raut.no/203",
+      "checkedOn": "2026-12-12",
+      "words": 117
+    },
+    {
+      "file": "src/content/post/raut-nettleseren-kan-allerede.md",
+      "title": "Vet kodeagenten hva nettleseren allerede kan?",
+      "source": "https://developer.chrome.com/blog/modern-web-guidance-v1",
+      "sourceTitle": "Modern Web Guidance 1.0: The web platform expertise your coding agent is missing",
+      "rautLink": "https://raut.no/t/MV6V2rb_?src=web",
+      "verification": "Lest på originalnettstedet. Veiledningen bruker Baseline-data for å vurdere nettleserstøtte. Rådene kan dermed endres etter hvert som flere nettlesere får samme funksjon.",
+      "publishDate": "2026-11-17",
+      "tags": [
+        "Rauting",
+        "frontend",
+        "kunstig-intelligens"
+      ],
+      "newsletter": "https://raut.no/204",
+      "checkedOn": "2026-12-12",
+      "words": 114
+    },
+    {
+      "file": "src/content/post/raut-treffflate-for-utvidelse.md",
+      "title": "Hva skjer når jeg trykker på overskriften?",
+      "source": "https://www.smashingmagazine.com/2026/10/accordion-icons-which-work-best/",
+      "sourceTitle": "Accordion Icons: Which Work Best?",
+      "rautLink": "https://raut.no/t/I7MewnE6?src=web",
+      "verification": "Lest på originalnettstedet. I undersøkelsen Friedman viser til, trykket deltakerne ofte både på teksten og på ikonet. Det taler for å la hele raden gjøre samme jobb.",
+      "publishDate": "2026-11-24",
+      "tags": [
+        "Rauting",
+        "interaksjonsdesign",
+        "ux"
+      ],
+      "newsletter": "https://raut.no/205",
+      "checkedOn": "2026-12-12",
+      "words": 116
+    },
+    {
+      "file": "src/content/post/raut-usynlige-hjoerner.md",
+      "title": "Hvor slutter skalering og hvor begynner rotasjon?",
+      "source": "https://tldraw.dev/blog/a-review-of-design-tool-hover-areas",
+      "sourceTitle": "An exhaustive review of design tool hover areas",
+      "rautLink": "https://raut.no/t/DCHuEYw4?src=web",
+      "verification": "Lest på originalnettstedet. I tldraw er treffområdet for størrelsesendring litt forskjøvet fra det synlige hjørnet. Området for rotasjon begynner ved selve hjørnet.",
+      "publishDate": "2026-12-08",
+      "tags": [
+        "Rauting",
+        "interaksjonsdesign",
+        "design"
+      ],
+      "newsletter": "https://raut.no/206",
+      "checkedOn": "2026-12-12",
+      "words": 103
     }
   ],
-  "lastBatchCheckedOn": "2026-10-02"
+  "lastBatchCheckedOn": "2026-12-12"
 }

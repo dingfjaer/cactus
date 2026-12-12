@@ -1,6 +1,6 @@
 # Prosjektkontekst: Fjærdinghage / Digital hage med Astro / Cactus
 
-Sist endret i dokumentet: 2026-11-01
+Sist endret i dokumentet: 2026-12-12
 Dokumentversjon: 2 — samordnet med instruksjonspakken  
 Eier: Ding Chen / Ding Chen Fjær  
 Nettsted: `dingchen.no`  
@@ -195,6 +195,8 @@ i `PhotoGallery.astro` og `src/utils/gallery-layout.ts`; detaljer finnes i
 `scripts/garden-galleries.md`. Ikke committet/publisert i denne oppgaven.
 
 ### 6.2 Om-siden, CV og portefølje
+
+Lokalt 2026-12-12 viser `/cv/` en kort presentasjon og en tidslinje for Bouvet og Fremtind. De tre CV-filene er flyttet ut av `public/`. Navigasjonen på About er beholdt. Publisering og opprydding i Git-historikken gjenstår.
 
 Verifisert lokalt 2026-09-29: `src/pages/about.astro` starter med
 `AboutNavigation.astro`, en navigasjonskomposisjon til CV og portfolio. Deretter
@@ -630,8 +632,8 @@ publisert i denne oppgaven. `src/pages/portfolio/ios-apper.astro` bruker eksiste
 
 ### 6.13 Faglige lesetips fra Raut og Medium
 
-Seks innlegg fra [Raut #197](https://raut.no/197) er lagt til lokalt 2026-10-02,
-med avsluttende dokumentasjonskontroll 2026-10-03. Samlingen har nå 34 Raut-innlegg
+Ni lesetips fra Raut #198–206 er lagt til lokalt 2026-12-12, ett per utgave.
+Samlingen har 43 Raut-innlegg med `contentType: ki-oppsummert`
 under `src/content/post/`. Kilder, filnavn og kontrollgrunnlag finnes i
 `scripts/raut/manifest.json`; innleggsliste og redaksjonelle valg står i
 `scripts/raut/README.md`. Tidligere Medium-arbeid er dokumentert i `scripts/medium/`.
@@ -646,7 +648,7 @@ under `src/content/post/`. Kilder, filnavn og kontrollgrunnlag finnes i
   dublettkontroll og registrering av utilgjengelig innhold. Vanlig automatisk
   valg er aktivert; eksplisitt bruk er `$hage-lesetips` fulgt av lenken.
   Skillen er lokal for denne Mac-en og er ikke versjonskontrollert i cactus.
-- Kontroll: Astro-sjekk med Node 24 og prosjektets pnpm ga 0 feil, 0 advarsler
+- Kontroll for #197: Astro-sjekk med Node 24 og prosjektets pnpm ga 0 feil, 0 advarsler
   og 3 eksisterende hint. Alle seks filer er kontrollert for frontmatter, dato,
   tagger og doble kildelenker. Alle seks sider er åpnet i lokal nettleser, med
   riktig dato, kildekort og overskrifter. Eksempelinnlegget er visuelt kontrollert
@@ -661,7 +663,13 @@ under `src/content/post/`. Kilder, filnavn og kontrollgrunnlag finnes i
 Implementert lokalt 2026-10-03. `src/components/FigPalPicker.astro` ligger i
 felles `Header.astro`, til venstre for søk, med Phosphor Cursor Click-ikon.
 Ni originale figurer fra Dings FigPals-mappe ligger i `public/figpals/`.
-Mushroom er standard; valgt figur eller «Vanlig peker» huskes i localStorage.
+Poteknappen i NowWidget åpner `/jeg-har-vaert-her/`. Lokal kode bruker Worker
+`workers/figpals/` med D1 (hage-figpals, EU). Tidligere private merker importeres ikke.
+Nye merker deles uten navn, med posisjon, rotasjon og løpenummer. IP brukes for
+fartsgrense (30 per minutt), ikke i D1. Synlige faner oppdateres hvert 30. sekund.
+Worker publisert 2026-12-12. POST og GET mot D1 bekreftet med to ulike Origin-verdier. Testmerket fjernet. Frontend er fortsatt lokal. Kontakt via hage@dingchen.no.
+
+Hund er standard. Tidligere valgt figur eller «Vanlig peker» huskes i localStorage.
 Velgeren bruker nettstedets temafarger og kan betjenes med tastatur.
 
 `src/scripts/figpals.ts` viser figuren som peker ved musebruk og legger en sticker

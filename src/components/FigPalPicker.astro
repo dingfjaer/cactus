@@ -34,7 +34,7 @@ const figures = [
 				aria-label="Lukk figurvelger">×</button
 			>
 		</div>
-		<p class="figpal-hint">Klikk i hagen og sett et lite spor. Det forsvinner etter 5 sekunder.</p>
+		<p class="figpal-hint">{Astro.url.pathname.includes("/jeg-har-vaert-her") ? "Velg en figur og trykk på veggen. Her blir merkene stående." : "Klikk i hagen og sett et lite spor. Det forsvinner etter 5 sekunder."}</p>
 		<div class="figpal-options" role="group" aria-label="Figurer">
 			{
 				figures.map((figure) => (
@@ -43,7 +43,7 @@ const figures = [
 						type="button"
 						data-figpal={figure.id}
 						data-src={`${base}${figure.id}.svg`}
-						aria-pressed={figure.id === "mushroom"}
+						aria-pressed={figure.id === "dog"}
 					>
 						<img src={`${base}${figure.id}.svg`} width="48" height="55" alt="" decoding="async" />
 						<span>{figure.name}</span>
