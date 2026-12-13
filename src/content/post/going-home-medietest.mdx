@@ -1,0 +1,48 @@
+---
+title: "Going home? – lokal medietest"
+description: "Prøveside for bilder, gallerier og video i et personlig essay."
+publishDate: 2026-12-13
+draft: true
+contentType: nerding
+tags: [draft]
+---
+
+import ArticleImage from "@/components/blog/ArticleImage.astro";
+import ArticleGallery from "@/components/blog/ArticleGallery.astro";
+import ArticleVideo from "@/components/blog/ArticleVideo.astro";
+import tintin from "./images/tintin_rir.png";
+import vipa from "./images/vipa.png";
+import farge from "./images/vipa_color.png";
+
+Dette er en kladd for å prøve ut mediene før essayet skrives. Trykk på et bilde for å åpne det i full størrelse.
+
+<ArticleImage src={tintin} alt="Tintin på ridetur" caption="Et enkelt bilde i tekstbredden." eager />
+
+## Fra skisse til farge
+
+To versjoner av samme motiv får stå ved siden av hverandre.
+
+<ArticleGallery images={[
+ {src:vipa,alt:"Tegning av en vipe",caption:"Strek"},
+ {src:farge,alt:"Vipa i farger",caption:"Farge"}
+]} />
+
+## Utenfor tekstspalten
+
+<ArticleImage wide src={farge} alt="Fargelagt illustrasjon av vipa i utvidet bredde" />
+
+Her går teksten tilbake til vanlig lesebredde.
+
+<ArticleGallery wide columns={3} label="Tre visninger fra På tur" images={[
+ {src:"/pa-tur/hjem.webp",alt:"Startskjerm med Tintin og turstatistikk"},
+ {src:"/pa-tur/etapper.webp",alt:"En tur delt i gange, pause og løping"},
+ {src:"/pa-tur/ruter.webp",alt:"Rutebibliotek med lagrede ruter"}
+]} />
+
+## Bevegelse
+
+<ArticleVideo src="/pa-tur/pa-tur-demo.mp4" poster="/pa-tur/hjem.webp" label="Skjermopptak fra På tur" caption="Stående video fra appen." />
+
+En liggende video får litt mer plass.
+
+<ArticleVideo wide src="https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4" label="Blomster i vinden" caption="Ekstern testvideo fra MDN (CC0)." />

@@ -26,7 +26,7 @@ const { headings } = await render(post);
 ---
 
 <BaseLayout meta={{ articleDate, description, ogImage: socialImage, title }}>
-	<div class="gap-x-10 lg:flex lg:items-start">
+	<div class="essay-layout gap-x-10 lg:flex lg:items-start">
 		{!!headings.length && <TOC headings={headings} />}
 		<article class="flex-grow break-words" data-pagefind-body>
 			<div id="blog-hero"><Masthead content={post} /></div>
@@ -44,3 +44,16 @@ const { headings } = await render(post);
 		nextUrl={nextPost ? { url: `${baseUrl}/posts/${nextPost.id}/`, text: "Neste →", srLabel: `Neste innlegg: ${nextPost.data.title}. ` } : undefined}
 	/>
 </BaseLayout>
+
+<style is:global>
+ [data-pagefind-body] .essay-media {margin:2rem 0;min-width:0}
+ [data-pagefind-body] .essay-gallery .essay-media {margin:0}
+ [data-pagefind-body] .essay-media figcaption {margin-top:.65rem;color:hsl(var(--theme-text)/.8);font-size:.875rem;line-height:1.55}
+ /* Wide essays keep navigation in flow, clear of the image margins. */
+ .essay-layout:has(.essay-wide) {display:block}
+ .essay-layout:has(.essay-wide) > aside {position:static;margin-inline:0}
+ .essay-layout:has(.essay-wide) .prose {max-width:none}
+ @media(min-width: 800px){
+ [data-pagefind-body] .essay-wide {width:min(1080px, 100vw - 5rem);margin-inline:calc(50% - min(540px, 50vw - 2.5rem))}
+ }
+</style>

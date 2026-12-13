@@ -1,6 +1,6 @@
 # Prosjektkontekst: Fjærdinghage / Digital hage med Astro / Cactus
 
-Sist endret i dokumentet: 2026-12-12
+Sist endret i dokumentet: 2026-12-13
 Dokumentversjon: 2 — samordnet med instruksjonspakken  
 Eier: Ding Chen / Ding Chen Fjær  
 Nettsted: `dingchen.no`  
@@ -794,6 +794,16 @@ Om-sidens snarveier, og funksjon på designsidens selvstendige mal. Astro-sjekk:
 0 feil, 0 advarsler, 3 eksisterende hints. Fysisk mobil, redusert bevegelse i
 nettleseren og full produksjonsbuild er ikke testet. GitHub Pages-deploy er
 ikke verifisert for dette tillegget.
+
+### 6.17 Visuelle artikler i MDX
+
+Vanlige .md-innlegg fortsetter som før. I src/content/post/ kan .mdx også bruke
+ArticleImage, ArticleGallery og ArticleVideo fra src/components/blog/.
+BlogPost håndterer utvidet bredde og plass til innholdsfortegnelsen.
+Importerte bilder optimaliseres av Astro. Video bruker native kontroller uten autostart.
+Se [skriveveiledningen](scripts/article-media.md) og kladden
+[Going home? – lokal medietest](src/content/post/going-home-medietest.mdx).
+Kladden er en demonstrasjon og skal forbli upublisert.
 
 ## 7. Idéer og backlog — ikke en bestilling på implementering
 

@@ -1,0 +1,33 @@
+---
+import ArticleImage, { type Props as ImageProps } from "./ArticleImage.astro";
+interface Props {
+	images: Pick<ImageProps, "src" | "alt" | "caption">[];
+	columns?: 2 | 3;
+	wide?: boolean;
+	label?: string;
+}
+const { images, columns = 2, wide = false, label = "Bildegalleri" } = Astro.props;
+if (![2, 3].includes(columns) || !images?.length)
+	throw new Error("ArticleGallery trenger bilder og 2 eller 3 kolonner.");
+---
+
+<div
+	role="group"
+	aria-label={label}
+	class:list={["not-prose essay-media essay-gallery", { "essay-wide": wide }]}
+	style={`--columns:${columns}`}
+>
+	{images.map((image) => <ArticleImage {...image} columns={columns} wide={wide} />)}
+</div>
+<style>
+	.essay-gallery {
+		display: grid;
+		gap: 1.25rem 1rem;
+		align-items: start;
+	}
+	@media (min-width: 640px) {
+		.essay-gallery {
+			grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+		}
+	}
+</style>

@@ -1,0 +1,61 @@
+---
+import { Image } from "astro:assets";
+export interface Props {
+	src: ImageMetadata | string;
+	alt: string;
+	caption?: string;
+	wide?: boolean;
+	eager?: boolean;
+	columns?: 1 | 2 | 3;
+}
+const { src, alt, caption, wide = false, eager = false, columns = 1 } = Astro.props;
+if (!alt?.trim()) throw new Error("ArticleImage krever en beskrivende alt-tekst.");
+const width = wide ? 1080 : 704;
+const sizes =
+	columns === 1
+		? `(max-width: ${width + 64}px) calc(100vw - 2rem), ${width}px`
+		: `(max-width: 639px) calc(100vw - 2rem), (max-width: ${width + 64}px) ${Math.ceil(100 / columns)}vw, ${Math.ceil(width / columns)}px`;
+const loading = eager ? "eager" : "lazy";
+---
+
+<figure class:list={["not-prose essay-media", { "essay-wide": wide && columns === 1 }]}>
+	<a
+		href={typeof src === "string" ? src : src.src}
+		aria-label={`Åpne i full størrelse: ${alt}`}
+		data-astro-prefetch="false"
+	>
+		{
+			typeof src === "string" ? (
+				<img src={src} alt={alt} loading={loading} decoding="async" />
+			) : (
+				<Image
+					src={src}
+					alt={alt}
+					loading={loading}
+					widths={[
+						...new Set(
+							[360, 640, 960, 1440, 2160, Math.min(2160, src.width)].filter((w) => w <= src.width),
+						),
+					]}
+					sizes={sizes}
+				/>
+			)
+		}
+	</a>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+	a {
+		display: block;
+		cursor: zoom-in;
+	}
+	a:focus-visible {
+		outline: 2px solid hsl(var(--theme-accent));
+		outline-offset: 4px;
+	}
+	figure :global(img) {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+</style>

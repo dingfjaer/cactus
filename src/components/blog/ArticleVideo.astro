@@ -1,0 +1,50 @@
+---
+import { getImage } from "astro:assets";
+interface Props {
+	src: string;
+	label: string;
+	poster?: ImageMetadata | string;
+	caption?: string;
+	wide?: boolean;
+	subtitles?: string;
+	lang?: string;
+	trackLabel?: string;
+}
+const {
+	src,
+	label,
+	poster,
+	caption,
+	wide,
+	subtitles,
+	lang = "nb",
+	trackLabel = "Norsk",
+} = Astro.props;
+if (!label?.trim() || !src?.trim()) throw new Error("ArticleVideo krever src og label.");
+const preview =
+	typeof poster === "object"
+		? (await getImage({ src: poster, width: Math.min(poster.width, wide ? 1600 : 1100) })).src
+		: poster;
+---
+
+<figure class:list={["not-prose essay-media", { "essay-wide": wide }]}>
+	<video src={src} aria-label={label} poster={preview} controls playsinline preload="none">
+		{
+			subtitles && (
+				<track kind="captions" src={subtitles} srclang={lang} label={trackLabel} default />
+			)
+		}
+		<a href={src}>Åpne videoen</a>
+	</video>
+	{caption && <figcaption>{caption}</figcaption>}
+</figure>
+<style>
+	video {
+		display: block;
+		width: 100%;
+		height: auto;
+		max-height: 80svh;
+		object-fit: contain;
+		background: #111;
+	}
+</style>
