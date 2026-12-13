@@ -799,11 +799,17 @@ ikke verifisert for dette tillegget.
 
 Vanlige .md-innlegg fortsetter som før. I src/content/post/ kan .mdx også bruke
 ArticleImage, ArticleGallery og ArticleVideo fra src/components/blog/.
-BlogPost håndterer utvidet bredde og plass til innholdsfortegnelsen.
+BlogPost reserverer plass til snarveier til høyre for brede medier fra 1200 px.
+På mindre skjermer ligger de under «Innhold» etter tittelen (under 1024 px for vanlige innlegg).
 Importerte bilder optimaliseres av Astro. Video bruker native kontroller uten autostart.
 Se [skriveveiledningen](scripts/article-media.md) og kladden
 [Going home? – lokal medietest](src/content/post/going-home-medietest.mdx).
 Kladden er en demonstrasjon og skal forbli upublisert.
+
+Private utkast med egne medier ligger i `src/content/post/local-drafts/<slug>/`.
+Mappen er ignorert av Git og utelates av innholdslasteren i produksjon.
+Bruk eksplisitt `slug` og `draft: true`. Vanlig draft-status alene kan fortsatt
+føre til at importerte medier kopieres til dist. Start dev-serveren på nytt etter bygg hvis lokale utkast ikke åpnes. Se skriveveiledningen før publisering.
 
 ## 7. Idéer og backlog — ikke en bestilling på implementering
 

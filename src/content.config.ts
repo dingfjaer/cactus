@@ -13,7 +13,8 @@ function removeDupsAndLowerCase(array: string[]) {
 const post = defineCollection({
 	loader: glob({
 		base: "./src/content/post",
-		pattern: ["**/*.{md,mdx}", "!Templates/**"],
+		// A draft flag alone still bundles imported media. Only load private work in dev.
+		pattern: ["**/*.{md,mdx}", "!Templates/**", ...(import.meta.env.DEV ? [] : ["!local-drafts/**"])],
 		// Keep the original Cactus URLs, including Norwegian letters and underscores.
 		generateId: ({ entry, data }) => typeof data.slug === "string" ? data.slug : entry.replace(/\.(md|mdx)$/, "").split("/").map(part => slug(part)).join("/").replace(/\/index$/, ""),
 	}),

@@ -30,6 +30,7 @@ const { headings } = await render(post);
 		{!!headings.length && <TOC headings={headings} />}
 		<article class="flex-grow break-words" data-pagefind-body>
 			<div id="blog-hero"><Masthead content={post} /></div>
+			{!!headings.length && <TOC headings={headings} compact />}
 			<div
 				class="prose prose-cactus mt-12 prose-headings:font-semibold prose-headings:text-accent-2 prose-headings:before:absolute prose-headings:before:-ms-4 prose-headings:before:text-accent sm:prose-th:before:content-none"
 			>
@@ -49,11 +50,29 @@ const { headings } = await render(post);
  [data-pagefind-body] .essay-media {margin:2rem 0;min-width:0}
  [data-pagefind-body] .essay-gallery .essay-media {margin:0}
  [data-pagefind-body] .essay-media figcaption {margin-top:.65rem;color:hsl(var(--theme-text)/.8);font-size:.875rem;line-height:1.55}
- /* Wide essays keep navigation in flow, clear of the image margins. */
- .essay-layout:has(.essay-wide) {display:block}
- .essay-layout:has(.essay-wide) > aside {position:static;margin-inline:0}
- .essay-layout:has(.essay-wide) .prose {max-width:none}
- @media(min-width: 800px){
- [data-pagefind-body] .essay-wide {width:min(1080px, 100vw - 5rem);margin-inline:calc(50% - min(540px, 50vw - 2.5rem))}
- }
+	.essay-layout:has(.essay-wide) {
+		display: block;
+		--media-width: min(1080px, 100vw - 5rem);
+	}
+	.essay-layout:has(.essay-wide) .prose { max-width: none; }
+	@media (min-width: 800px) {
+		[data-pagefind-body] .essay-wide {
+			width: var(--media-width);
+			margin-inline: calc((100% - var(--media-width)) / 2);
+		}
+	}
+	@media (width < 1200px) {
+		.essay-layout:has(.essay-wide) > aside { display: none; }
+		.essay-layout:has(.essay-wide) .compact-toc { display: block; }
+	}
+	@media (min-width: 1200px) {
+		/* Reserve 244px per side: 32px gap, 192px navigation, 20px edge. */
+		.essay-layout:has(.essay-wide):has(> aside) {
+			--media-width: min(1080px, 100vw - 488px);
+			display: grid;
+			grid-template-columns: 100% 192px;
+			column-gap: calc((var(--media-width) - 100%) / 2 + 32px);
+		}
+		.essay-layout:has(.essay-wide) > aside { margin-inline: 0; }
+	}
 </style>

@@ -26,3 +26,6 @@ pnpm-debug.log*
 **/.obsidian/*
 # Local Front Matter dashboard state
 .frontmatter/database/
+
+# Private article drafts and their media
+/src/content/post/local-drafts/

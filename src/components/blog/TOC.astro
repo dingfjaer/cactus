@@ -5,15 +5,23 @@ import TOCHeading from "./TOCHeading.astro";
 
 interface Props {
 	headings: MarkdownHeading[];
+	compact?: boolean;
 }
 
-const { headings } = Astro.props;
+const { headings, compact } = Astro.props;
 
 const toc = generateToc(headings);
 ---
 
-<aside class="sticky top-20 order-2 -me-32 hidden basis-64 lg:block">
-	<ul class="mt-4 text-sm">
-		{toc.map((heading) => <TOCHeading heading={heading} />)}
-	</ul>
-</aside>
+{toc.length > 0 && (compact ? (
+	<details class="compact-toc mt-6 text-sm lg:hidden">
+		<summary class="cursor-pointer text-accent">Innhold</summary>
+		<ul>{toc.map((heading) => <TOCHeading heading={heading} />)}</ul>
+	</details>
+) : (
+	<aside aria-label="Innhold" class="sticky top-20 order-2 -me-32 hidden max-h-[calc(100svh-6rem)] basis-64 overflow-y-auto break-words lg:block">
+		<ul class="mt-4 text-sm">
+			{toc.map((heading) => <TOCHeading heading={heading} />)}
+		</ul>
+	</aside>
+))}
