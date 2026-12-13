@@ -77,6 +77,11 @@ test("Labels use Oslo time across daylight saving boundaries", () => {
 	assert.match(nowDateLabel("2026-10-25T12:00:00Z"), /13:00/);
 });
 test("Publication CLI persists only after success, keeps main untouched and rejects concurrent writers", () => {
+	// The CLI scenario starts before any edits to the published baseline.
+	const seed = JSON.parse(readFileSync(new URL("../src/data/now-history-seed.json", import.meta.url), "utf8"));
+	const baselineItems = Object.entries<{ title: string; detail?: string }>(seed.snapshots[0].changes)
+		.map(([key, value]) => ({ key, label: key, ...value }));
+	baselineItems.push({ key: "tintin", label: "Tintin", title: "" });
 	const dir = mkdtempSync(join(tmpdir(), "cactus-now-history-"));
 	const repo = join(dir, "repo");
 	const remote = join(dir, "remote.git");
@@ -119,7 +124,7 @@ test("Publication CLI persists only after success, keeps main untouched and reje
 				join(repo, "src/data/now.ts"),
 				`export const nowItems = ${JSON.stringify(items)};\n`,
 			);
-		writeItems(nowItems);
+		writeItems(baselineItems);
 		run(["add", "."]);
 		run(["commit", "-m", "Initial content"]);
 		const main = run(["rev-parse", "HEAD"]);
@@ -139,16 +144,16 @@ test("Publication CLI persists only after success, keeps main untouched and reje
 		assert.equal(run(["branch", "--show-current"]), "main");
 		cli("persist", { NOW_HISTORY_AT: first.at, NOW_HISTORY_BASE: first.base }); // Retry is idempotent.
 		writeItems(
-			nowItems.map((i) => (i.key === "doing" ? { ...i, title: "Concurrent first update" } : i)),
+			baselineItems.map((i) => (i.key === "doing" ? { ...i, title: "Concurrent first update" } : i)),
 		);
 		assert.throws(() => cli("persist", { NOW_HISTORY_AT: first.at, NOW_HISTORY_BASE: "" }));
-		writeItems(nowItems);
+		writeItems(baselineItems);
 		const recorded = run(["rev-parse", "refs/heads/now-history"], remote);
 		cli("prepare");
 		const second = metadata();
 		cli("persist", { NOW_HISTORY_AT: second.at, NOW_HISTORY_BASE: second.base });
 		assert.equal(run(["rev-parse", "refs/heads/now-history"], remote), recorded);
-		writeItems(nowItems.map((i) => (i.key === "doing" ? { ...i, title: "New activity" } : i)));
+		writeItems(baselineItems.map((i) => (i.key === "doing" ? { ...i, title: "New activity" } : i)));
 		run(["add", "src/data/now.ts"]);
 		run(["commit", "-m", "Change activity"]);
 		cli("prepare");
