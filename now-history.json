@@ -84,6 +84,28 @@
           "detail": "Helt ramme sporter, sesong 4"
         }
       }
+    },
+    {
+      "publishedAt": "2026-12-20T19:54:06.164Z",
+      "sourceCommit": "bd96d204beee2dce1509f700fbc925a54ff774d6",
+      "changes": {
+        "listening": {
+          "title": "Supercycle (Live)",
+          "detail": "Twenty One Pilots"
+        },
+        "reading": {
+          "title": "Sjarmen med tarmen",
+          "detail": "Giulia Enders"
+        },
+        "watching": {
+          "title": "Ringenes Herre: Maktens Ringer",
+          "detail": "Sesong 3"
+        },
+        "finished": {
+          "title": "Helt ramme sport",
+          "detail": "Sesong 4"
+        }
+      }
     }
   ]
 }
