@@ -1,12 +1,12 @@
 # Prosjektkontekst: Fjærdinghage / Digital hage med Astro / Cactus
 
-Sist endret i dokumentet: 2026-12-13
+Sist endret i dokumentet: 2026-12-26
 Dokumentversjon: 2 — samordnet med instruksjonspakken  
 Eier: Ding Chen / Ding Chen Fjær  
 Nettsted: `dingchen.no`  
 Autoritativ prosjektmappe: `/Users/ding/Github/cactus`  
 Plassering: `/Users/ding/Github/cactus/PROJECT_CONTEXT.md`  
-Verifisering er avgrenset per funksjonsområde nedenfor. Siste tillegg gjelder Dingo med terningstyrt antall i alle hagefanene, se §6.15.
+Verifisering er avgrenset per funksjonsområde nedenfor. Se §6.18 for musikkartikkelen.
 
 > Dokumentets bakgrunn bygger på samtaler og tidligere prosjektkontekst, ikke en
 > full teknisk revisjon. Historiske ønsker og rapporterte leveranser er ikke bevis
@@ -810,6 +810,27 @@ Private utkast med egne medier ligger i `src/content/post/local-drafts/<slug>/`.
 Mappen er ignorert av Git og utelates av innholdslasteren i produksjon.
 Bruk eksplisitt `slug` og `draft: true`. Vanlig draft-status alene kan fortsatt
 føre til at importerte medier kopieres til dist. Start dev-serveren på nytt etter bygg hvis lokale utkast ikke åpnes. Se skriveveiledningen før publisering.
+
+### 6.18 Musikk, verden og design
+
+Lokalt utkast i `src/content/post/musikk-verden-og-design.mdx` med `draft: true`,
+`contentType: nerding` og `inProgress: true`. Åpne `/posts/musikk-verden-og-design/`
+med `pnpm dev`. Ikke publisert. Vurder datoen når kladden skal ut.
+
+Innledningen forteller hvorfor Ding laget sin egen variant av Hitster med Dot.
+Kortene dokumenterer det han lærer. Bruk korte faktanotater med kilder om
+musikk, verden og design, teknologi eller kultur. La personlige vurderinger,
+poeng og private turdetaljer ligge utenfor kortene.
+
+Legg nye låter med innspillingsår, Spotify-lenke, tekst og kilder i
+`src/data/music.ts`. `src/components/blog/MusicTimeline.astro` sorterer og
+grupperer låtene automatisk. Kortene kan åpnes uten JavaScript. Tiårsfilteret
+vises når skriptet er klart. Ingen avspilling eller innebygde spillere.
+
+Kontrollert fra forsiden i Chrome med tastatur, simulert berøring, lyst og
+mørkt tema, redusert bevegelse og uten JavaScript. Filtrering og nullstilling
+er også prøvd med et ekstra tiår midlertidig i nettleseren. Tidslinjen passer
+fra 320 px. Ved 320 px går den felles bunnmenyen 19 px utenfor skjermen.
 
 ## 7. Idéer og backlog — ikke en bestilling på implementering
 
